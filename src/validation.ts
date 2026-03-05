@@ -37,3 +37,18 @@ app.get("products/:id",
     })
   }
 )
+
+// praktikum 3
+app.get (
+  "stats/",
+  () => {
+    return {
+      total: 100,
+      active: 50
+    };
+  },
+  {response: t.Object({
+    total: t.Number(),
+    active: t.Number()})
+  }
+)
