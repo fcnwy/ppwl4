@@ -1,5 +1,5 @@
-import { Elysia } from "elysia"
 import { openapi } from "@elysiajs/openapi";
+import { Elysia, t } from "elysia";
 
 
 const app = new Elysia()
@@ -50,6 +50,41 @@ app.get(
     }
   }
 )
+
+// praktikum 6 afterHandle
+app.get(
+  "/product",
+  () => {
+    // Return awal [cite: 346]
+    return { id: 1, name: "Laptop" }
+  },
+  {
+    afterHandle({ response }) {
+      return {
+        success: true,
+        Message: "data tersedia",
+        data: response
+      }
+    }
+  }
+)
+
+
+
+// app.get("/profile", () => ({
+//  name: "Nama kamu"
+// }))
+
+// app.post(
+//  "/register",
+//  ({ body }) => body,
+//  {
+//    body: t.Object({
+//      name: t.String({ minLength: 3 }),
+//      email: t.String({ format: "email" })
+//    })
+//  }
+// )
 
 app.listen(3000)
 
